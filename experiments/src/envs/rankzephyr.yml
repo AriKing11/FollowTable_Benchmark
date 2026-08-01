@@ -1,0 +1,17 @@
+name: followtable-rankzephyr
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pytorch=2.4.0
+  - pip:
+      - transformers==4.44.2
+      - vllm==0.5.4
+      - xformers==0.0.27.post2
+      - outlines==0.0.46
+      - rank-llm==0.25.7
+      # PyPI now resolves this name to an unrelated 0.0.1 placeholder.
+      - https://files.pythonhosted.org/packages/be/56/6e46904a6a408e5fbc9f6a345ed94bfb73bdb5251ce39bb60b6bf023c0ed/pyairports-2.1.1.tar.gz#sha256=3d60a727fce4da81b9c6393ea8ae0b33d67b37ece344dffc863f749e3ad62bcd

@@ -1,0 +1,13 @@
+name: followtable-nvembed
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch=2.2.0
+  - pip:
+      - transformers==4.42.4
+      - sentence-transformers==2.7.0
+      - pytest>=7,<9

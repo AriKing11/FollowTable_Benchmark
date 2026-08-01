@@ -1,0 +1,13 @@
+name: followtable-rank1
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch=2.5.1
+  - pip:
+      - transformers>=4.48
+      - vllm==0.7.2
+      - xformers==0.0.28.post3

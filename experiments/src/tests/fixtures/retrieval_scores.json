@@ -1,0 +1,29 @@
+[
+  {
+    "query": "example query",
+    "query_retrieval": {
+      "query_text": "example query",
+      "ground_truth": ["a.txt", "b.txt"],
+      "ranked_results": [
+        {"path": "a.txt", "score": 0.9},
+        {"path": "b.txt", "score": 0.8},
+        {"path": "c.txt", "score": 0.7},
+        {"path": "d.txt", "score": 0.6}
+      ]
+    },
+    "instruction_retrievals": [
+      {
+        "instruction": "exclude b",
+        "instruction_type": "2.3.1",
+        "combined_query": "example query exclude b",
+        "ground_truth": ["a.txt"],
+        "ranked_results": [
+          {"path": "a.txt", "score": 0.95},
+          {"path": "c.txt", "score": 0.75},
+          {"path": "d.txt", "score": 0.65},
+          {"path": "b.txt", "score": 0.1}
+        ]
+      }
+    ]
+  }
+]

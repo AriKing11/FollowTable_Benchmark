@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "followtable-eval"
+version = "0.1.0"
+description = "Reproducible table retrieval and reranking evaluation for FollowTable Benchmark"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.23",
+  "tqdm>=4.64",
+]
+
+[project.optional-dependencies]
+retrieval = [
+  "torch>=2.0",
+  "sentence-transformers>=3.0",
+]
+modern = [
+  "torch==2.5.1",
+  "transformers==4.52.4",
+  "sentence-transformers==3.4.1",
+  "huggingface-hub==0.32.4",
+  "accelerate==1.3.0",
+]
+nvembed = [
+  "torch==2.2.0",
+  "transformers==4.42.4",
+  "sentence-transformers==2.7.0",
+]
+openai = ["openai>=1.0"]
+instruction = [
+  "gritlm>=1.0",
+  "peft>=0.10",
+]
+instructor = [
+  "torch==2.5.1",
+  "torchvision==0.20.1",
+  "transformers==4.20.0",
+  "tokenizers==0.12.1",
+  "sentence-transformers==2.2.2",
+  "huggingface-hub==0.23.0",
+  "InstructorEmbedding==1.0.1",
+  "sentencepiece==0.2.0",
+  "nltk==3.9.1",
+]
+rank1 = ["transformers>=4.48", "vllm==0.7.2"]
+rankzephyr = [
+  "rank-llm==0.25.7",
+  "vllm==0.5.4",
+  "pyairports @ https://files.pythonhosted.org/packages/be/56/6e46904a6a408e5fbc9f6a345ed94bfb73bdb5251ce39bb60b6bf023c0ed/pyairports-2.1.1.tar.gz#sha256=3d60a727fce4da81b9c6393ea8ae0b33d67b37ece344dffc863f749e3ad62bcd",
+]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+followtable-eval = "followtable_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["followtable_eval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
